@@ -1,6 +1,10 @@
 #!/usr/bin/env python
 """Example L3 fits of the O I lines (630.0, 557.7 and 777.4 nm) at high, medium and low SNR (paper figure).
 
+Run (from l3_converter/):
+  python plot_oi_fits.py                                   # -> plots/oi_fits.png, .pdf
+  python plot_oi_fits.py --dates 20251116 --snr max,20,5 --za 0.5
+
 Rows: 6300, 5577, 7774. Columns: SNR classes (default: the highest SNR, ~10, ~3). Each panel shows one spectrum
 (one tstamp, one za bin) refitted from the L1C with the converter's own setup:
 
@@ -16,9 +20,6 @@ Rows: 6300, 5577, 7774. Columns: SNR classes (default: the highest SNR, ~10, ~3)
 
 Frames come from the L3 files: SNR = brightness / total_err, quality = 0, over all za bins (or only --za) and all
 --dates. 'max' takes the highest SNR; a number takes the frame whose SNR is closest to it.
-
-python plot_oi_fits.py                                   # -> plots/oi_fits.png, .pdf
-python plot_oi_fits.py --dates 20251116 --snr max,20,5 --za 0.5
 """
 from feature_fit_figure import run
 

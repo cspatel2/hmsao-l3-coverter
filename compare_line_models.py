@@ -1,12 +1,13 @@
 """Thesis figure: individual fits of different line-shape models on the same emission spectra.
 
+Run (from l3_converter/):
+  python compare_line_models.py 20251116 6300
+  python compare_line_models.py 20251116 5577 --frames "97,-10;115,-10;115,10;aurora 22:10,0"
+
 Models (all: unit-area profile × area + constant, fitted on the line mask ± 0.10 nm, telluric pixels out):
   Gaussian, Voigt, Gaussian ⊗ exponential red tail (EMG), skewed Gaussian,
   two free Gaussians, two tied Gaussians (the L3 main model, from line_intensity_calc_oi_single.fit_line).
 The emission spectra come from the converter's own background step, so only the line model differs.
-
-  python compare_line_models.py 20251116 6300
-  python compare_line_models.py 20251116 5577 --frames "97,-10;115,-10;115,10;aurora 22:10,0"
 
 Frame spec: "<SZA>,<za>" (evening branch) or "aurora HH:MM,<za>", separated by ';'.
 Writes plots/l3_model_comparison_<date>_<win>.png/.pdf

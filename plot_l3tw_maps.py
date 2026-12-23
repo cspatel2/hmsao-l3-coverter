@@ -1,7 +1,9 @@
 #!/usr/bin/env python
 """How the twilight fits change with za and with SZA, from an extract_twilight.py file.
 
-python plot_l3tw_maps.py ~/local_data/hmsao-v2/l3_twilight/hmsaov2_l3tw_20251116_6300.nc [--snr 10]
+Run (from l3_converter/; the input file comes from extract_twilight.py, see its docstring):
+  python plot_l3tw_maps.py ~/local_data/hmsao-v2/l3_twilight/hmsaov2_l3tw_20251116_6300.nc
+  python plot_l3tw_maps.py ~/local_data/hmsao-v2/l3_twilight/hmsaov2_l3tw_20251116_6300.nc --snr 10
 
 Figures (saved to plots/):
   maps      : line_sum, SNR, background-fit χ², template scale a, shift — za vs SZA, morning | evening

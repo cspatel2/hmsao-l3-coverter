@@ -1,6 +1,10 @@
 """Shared code for the example-fit figures (paper figures): plot_oi_fits.py (O I lines) and plot_n2p_fits.py
 (N2+ Meinel band). Not run on its own.
 
+Run (from l3_converter/), through the two scripts that use it:
+  python plot_oi_fits.py --dates 20251116 20260301          # -> plots/oi_fits.png, .pdf
+  python plot_n2p_fits.py --dates 20251116                  # -> plots/n2p_fits.png, .pdf
+
 Rows: features. Columns: SNR classes (default: the highest SNR, ~10, ~3).
 Each panel shows one spectrum (one tstamp, one za bin) as the converter fits it:
 

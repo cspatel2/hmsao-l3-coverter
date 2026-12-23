@@ -1,6 +1,10 @@
 #!/usr/bin/env python
 """Example L3 fits of the N2+ Meinel (2,0) band (782-786 nm) at high, medium and low SNR (paper figure).
 
+Run (from l3_converter/):
+  python plot_n2p_fits.py                                  # -> plots/n2p_fits.png, .pdf
+  python plot_n2p_fits.py --dates 20251116 --snr max,20,5 --line-min 0.01
+
 One row, columns = SNR classes (default: the highest SNR, ~10, ~3). Each panel shows one spectrum (one tstamp,
 one za bin) refitted from the L1C with the converter's own setup:
 
@@ -14,9 +18,6 @@ one za bin) refitted from the L1C with the converter's own setup:
 
 Frames come from the L3 files: SNR = brightness / total_err, quality = 0, over all za bins (or only --za) and all
 --dates. 'max' takes the highest SNR; a number takes the frame whose SNR is closest to it.
-
-python plot_n2p_fits.py                                  # -> plots/n2p_fits.png, .pdf
-python plot_n2p_fits.py --dates 20251116 --snr max,20,5 --line-min 0.01
 """
 from feature_fit_figure import run
 

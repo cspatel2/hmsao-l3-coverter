@@ -1,12 +1,14 @@
 """Quick-look plots of an L3 day: keograms (brightness and fit quality) and example frame fits.
 
-The frame fits are recomputed with the converter's own setup (`hmsao_l3_converter.prepare`) and the
-feature script's `process_frame`, so they show exactly what the converter did.
-
+Run (from l3_converter/):
   python quicklook_l3.py 20251116 6300
   python quicklook_l3.py 20251116 5577 --sza 96.5,98,100,104,115 --za 0.5
   python quicklook_l3.py 20251116 7774 --snr max,10,5,3,1,0     # night-only features: frames picked by SNR
   python quicklook_l3.py 20251116 7826 --snr max,20,10,5,3,0
+  python quicklook_l3.py 20260301 6300 --no-fits                # keograms only
+
+The frame fits are recomputed with the converter's own setup (`hmsao_l3_converter.prepare`) and the
+feature script's `process_frame`, so they show exactly what the converter did.
 
 Writes plots/l3_keogram_<date>_<feature>.png/.pdf and plots/l3_fits_<date>_<feature>_za<za>.png/.pdf
 """

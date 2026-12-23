@@ -40,7 +40,8 @@ Processing chain (`sci_pipeline.py`, settings in `config_requirements/sci_config
 2. **Converter** (`hmsao_l3_converter.py`), per day and window: read the daily L1C file, bin to 1° in za, compute
    the solar zenith angle, set up each feature from its aux file and the same-day night mean, then fit every
    (frame, za bin) spectrum independently. Every frame is read once for all features of its window.
-3. **Quick-looks** (`quicklook_l3.py`): keograms and example fits.
+3. **Quick-looks** (`quicklook_l3.py`): keograms and example fits. Paper figures: example fits (Section 10) and
+   the O I keograms with the KRN all-sky camera along the slit (`plot_oi_keograms.py`, Section 11).
 
 Output: one netCDF file per feature and day, `hmsaov2_l3_<YYYYMMDD>_<feature>.nc`, in `l3/<YYYYMM>/`.
 
@@ -616,3 +617,54 @@ signal-to-noise ratio. Grey points: za-binned L1C spectrum (1σ error bars). Bla
 rotational temperature (right panel: band below 5σ, temperature fixed at the night value). Orange: background
 template + linear term. Blue: individual rotational lines. Grey bands: masked non-N₂⁺ lines. Lower panels:
 residuals in units of the noise.*
+
+## 11. Figure: O I keograms with the KRN all-sky camera
+
+`plot_oi_keograms.py <date> [<date> ...]` draws one day as a single column of five panels with a shared time
+axis (UTC):
+
+1. solar zenith angle, shaded by processing region (not processed SZA < 96°, twilight 96–108°, night > 108°);
+2. O I 630.0 nm brightness [R] (red ramp);
+3. O I 557.7 nm brightness [R] (green ramp);
+4. O I 777.4 nm brightness [R] (violet ramp, night only);
+5. the IRF Kiruna all-sky camera (KRN, RGB, unfiltered) sampled along the HMSAO slit, labelled "KRN RGB ASI
+   (along slit)" on the right.
+
+Brightness is in kR. All dates share one colour range: 557.7 nm runs from 0 to vmax kR, and 630.0 and 777.4 nm
+from 0 to a fraction of it (`--line-frac`, default 6300=0.35 7774=0.15, about the ratio of their peak brightness to 557.7 nm, so each
+line fills its own colour range). By default vmax is the `--vmax-pct`
+percentile (default 99) of all values of all three lines on all dates of the run, pooled; `--vmax` sets it in kR.
+For the three production days it is 10.09 kR (`plot_oi_keograms.py 20251116 20251223 20260301`; the unmasked
+figures use `--vmax 10.09` so that all six match). A colour therefore reads the same brightness on every date.
+Values with a non-zero quality flag are greyed out unless `--no-mask-flagged` is given. Dashed lines mark the
+SZA 96° and 108° crossings in every panel.
+
+**Interpolated rows (display only).** Known bad za rows are replaced in the figure by the mean of the rows above
+and below (linear interpolation in za); the L3 files are not changed. The list is `INTERP_ZA` in the script
+(`--interp-za DATE:LINE:ZA` replaces it, `--no-interp` turns it off). It now holds 6300 za +0.5 on 2025-12-23 and
+za −0.5 on 2025-12-24. In those bins the line fit reads 13–84 % above the window sum: the December line is about
+20 pm redder and 15–20 % broader than the 2026-03-01 template expects, and next to the template's line-shape
+family switch the fitted constant goes negative and the line area grows. The bias is not fixed in L3 yet; the
+figure caption should say that one za row is interpolated.
+
+**KRN panel.** KRN takes one frame a minute. The slit's position on the sky (azimuth and zenith angle for each
+za bin, from `../slit_pos`) is converted to KRN pixels with a star calibration of a full-resolution KRN image
+(`../slit_pos/draw_slit_on_krn.py`, product `../slit_pos/products/krn_slit_track_<time>.npz`). For each frame,
+each za bin is the mean colour of 5 bilinear samples spread along that bin's track. By default the figure uses
+the latest KRN calibration on or before the date (now 2025-11-16 and 2026-03-01; `--krn-track` overrides this).
+The two calibrations put the slit about 0.7° apart (half a za bin). The JPEGs are auto-exposed and
+gamma-encoded, so the colours show where and when emission or cloud is on the slit, not how bright it is.
+Moonlit cloud shows as white or grey streaks; on 2026-03-01 at 20–21:40 UT these probably hide faint aurora.
+KRN frames are read from `~/local_data/alis4d/krn/<date>/` and downloaded with
+`../visualize/alis4d/get_krn.py <date>` (924 px medium JPEGs by default). Without frames for a date the panel
+shows a note; `--no-krn` leaves the panel out.
+
+```
+python ../visualize/alis4d/get_krn.py 20260301               # once per date
+python plot_oi_keograms.py 20260301                          # -> plots/l3_oi_keograms_20260301_masked.png, .pdf
+python plot_oi_keograms.py 20251116 20251223 20260301 --no-mask-flagged
+```
+
+Check: on 2026-03-01 the arc that drifts across za between about 01:15 and 01:50 UT drifts the same way in KRN
+as in all three O I lines. On 2025-11-16 and 2025-12-23 the bright green structures in KRN line up with the
+557.7 nm bands.

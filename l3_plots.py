@@ -1,5 +1,9 @@
 """Plot functions for the L3 pipeline. Each takes arrays / step results (not files), so the same functions
-serve quick-looks and thesis figures.
+serve quick-looks and thesis figures. Not run on its own.
+
+Run (from l3_converter/), through the scripts that use it:
+  python quicklook_l3.py 20251116 6300                      # fig_keograms, fig_frame_fits
+  python plot_oi_keograms.py 20260301                       # keogram
 
   keogram            one (time × za) panel on a given axis
   fig_keograms       brightness and fit-quality keograms for one L3 file (tag = '6300', '5577', ...)

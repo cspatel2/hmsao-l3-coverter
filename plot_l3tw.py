@@ -1,7 +1,10 @@
 #!/usr/bin/env python
 """Quick-look of an extract_twilight.py output file.
 
-python plot_l3tw.py ~/local_data/hmsao-v2/l3_twilight/hmsaov2_l3tw_20251116_6300.nc [--za 0.5] [--snr 10]
+Run (from l3_converter/; the input file comes from extract_twilight.py, see its docstring):
+  python plot_l3tw.py ~/local_data/hmsao-v2/l3_twilight/hmsaov2_l3tw_20251116_6300.nc
+  python plot_l3tw.py ~/local_data/hmsao-v2/l3_twilight/hmsaov2_l3tw_20251116_6300.nc --za 0.5 --snr 10
+
 Panels: line_sum vs SZA (good / flagged), SNR vs SZA with the chosen SNR limit, error budget vs SZA,
 and emission spectra at a few SZAs (evening) with their total error band.
 """
